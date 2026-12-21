@@ -44,10 +44,10 @@ function setup(container: HTMLElement): void {
         return
     }
 
-    const options = parseJson<SelectOption[]>(container.dataset.options, [])
+    let options = parseJson<SelectOption[]>(container.dataset.options, [])
     const multiple = container.dataset.multiple === 'true'
     const name = container.dataset.name ?? ''
-    const placeholder = container.dataset.placeholder || t('select.placeholder')
+    let placeholder = container.dataset.placeholder || t('select.placeholder')
 
     let selected = parseJson<string[]>(container.dataset.selected, [])
     let visible: SelectOption[] = options
@@ -250,6 +250,33 @@ function setup(container: HTMLElement): void {
         renderInputs()
         renderList()
         emitInput(container)
+    })
+
+    /*
+     * Frameworks keep rendering the data attributes after setup: options that
+     * depend on another field, a value set from outside, a placeholder that is
+     * translated late. Re-read them, without emitting — the change came from
+     * outside, so reporting it back would loop.
+     */
+    const observer = new MutationObserver(() => {
+        options = parseJson<SelectOption[]>(container.dataset.options, [])
+        placeholder = container.dataset.placeholder || t('select.placeholder')
+
+        const incoming = parseJson<string[]>(container.dataset.selected, [])
+
+        if (incoming.join('\u0000') !== selected.join('\u0000')) {
+            selected = incoming
+            renderInputs()
+        }
+
+        visible = search && search.value !== '' ? filterOptions(options, search.value) : options
+        renderValue()
+        renderList()
+    })
+
+    observer.observe(container, {
+        attributes: true,
+        attributeFilter: ['data-options', 'data-selected', 'data-placeholder'],
     })
 
     trigger.setAttribute('aria-haspopup', 'listbox')

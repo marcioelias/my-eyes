@@ -14,7 +14,15 @@ export function bind<T extends HTMLElement>(
     seen: WeakSet<Element>,
     setup: (element: T) => void,
 ): void {
-    root.querySelectorAll<T>(selector).forEach((element) => {
+    /*
+     * The root itself counts: a component wrapper passes its own host element,
+     * and querySelectorAll only ever looks at descendants.
+     */
+    const elements: T[] = root instanceof Element && root.matches(selector) ? [root as T] : []
+
+    elements.push(...Array.from(root.querySelectorAll<T>(selector)))
+
+    elements.forEach((element) => {
         if (seen.has(element)) {
             return
         }
