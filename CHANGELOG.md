@@ -6,6 +6,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-21
+
+### Fixed
+
+- `MeSelectField` (Vue and React) never wired itself: the core binding only
+  looked at descendants of the element it was given, and the component passes
+  its own host. It worked only when a page-wide initialisation ran after the
+  component mounted, so selects mounted later stayed dead. `bind()` now
+  includes the root when it matches.
+- The custom select ignored data attributes rendered after setup. Options that
+  depend on another field, a value set from outside and a placeholder that
+  arrives late (a lazily loaded translation) are now followed; before, a late
+  placeholder overwrote the selected label.
+- `Column::format()` documented only `string|Htmlable|null`, while the payload
+  accepts scalars, arrays, enums, dates, `Arrayable` and `JsonSerializable`.
+  Static analysis flagged valid closures.
+
 ## [0.6.2] - 2026-11-23
 
 ### Fixed
