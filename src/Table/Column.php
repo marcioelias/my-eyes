@@ -127,9 +127,10 @@ final class Column
 
     /**
      * Renders the cell. Return a Htmlable to emit markup, anything else is
-     * escaped.
+     * escaped. Clients that render from data (Vue, React) also take scalars,
+     * arrays, enums, dates, Arrayable and JsonSerializable values.
      *
-     * @param  Closure(mixed, mixed): (string|Htmlable|null)  $format
+     * @param  Closure(mixed, mixed): (scalar|array<array-key, mixed>|Htmlable|BackedEnum|DateTimeInterface|Arrayable<array-key, mixed>|JsonSerializable|null)  $format
      */
     public function format(Closure $format): self
     {
