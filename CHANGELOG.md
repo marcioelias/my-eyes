@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-21
+
+### Fixed
+
+- 0.6.4 declared `Column::BREAKPOINTS` as a typed class constant, which PHP
+  8.2 does not support, so the package failed to load there and its npm
+  packages were never published. 0.6.5 carries the 0.6.4 changes below to
+  every supported PHP version.
+
 ## [0.6.4] - 2026-12-21
 
 ### Added
