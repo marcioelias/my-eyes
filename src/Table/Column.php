@@ -26,7 +26,7 @@ use MyEyes\Filters\Operator;
 final class Column
 {
     /** @var list<string> */
-    public const array BREAKPOINTS = ['sm', 'md', 'lg', 'xl'];
+    public const BREAKPOINTS = ['sm', 'md', 'lg', 'xl'];
 
     private string $label;
 
