@@ -47,6 +47,8 @@ describe('rendering', () => {
 
         expect(cells[0]?.className).toBe('')
         expect(cells[1]?.className).toContain('me-table__cell--end')
+        expect(cells[1]?.className).toContain('me-table__cell--hide-below-md')
+        expect(container.querySelectorAll('thead th')[1]?.className).toContain('me-table__cell--hide-below-md')
     })
 
     it('renders a cell through renderCell when one is given', async () => {

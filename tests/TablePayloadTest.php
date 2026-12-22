@@ -52,8 +52,8 @@ it('describes every column', function () {
     ])->toPayload();
 
     expect($payload['columns'])->toBe([
-        ['key' => 'name', 'label' => 'Name', 'align' => 'start', 'sortable' => true, 'searchable' => true, 'filterable' => false, 'html' => false],
-        ['key' => 'amount', 'label' => 'Amount', 'align' => 'end', 'sortable' => false, 'searchable' => false, 'filterable' => true, 'html' => false],
+        ['key' => 'name', 'label' => 'Name', 'align' => 'start', 'hideBelow' => null, 'sortable' => true, 'searchable' => true, 'filterable' => false, 'html' => false],
+        ['key' => 'amount', 'label' => 'Amount', 'align' => 'end', 'hideBelow' => null, 'sortable' => false, 'searchable' => false, 'filterable' => true, 'html' => false],
     ]);
 });
 
@@ -209,3 +209,18 @@ enum Status: string
     case Active = 'active';
     case Banned = 'banned';
 }
+
+it('carries the breakpoint a column hides below', function () {
+    $payload = payloadTable([Column::make('name'), Column::make('email')->hideBelow('md')])->toPayload();
+
+    expect(array_column($payload['columns'], 'hideBelow', 'key'))->toBe(['name' => null, 'email' => 'md'])
+        ->and(Column::make('email')->hideBelow('md')->cellClasses())->toBe([
+            'me-table__cell--end' => false,
+            'me-table__cell--center' => false,
+            'me-table__cell--hide-below-md' => true,
+        ]);
+});
+
+it('refuses an unknown breakpoint', function () {
+    Column::make('email')->hideBelow('tablet');
+})->throws(InvalidArgumentException::class, 'use one of sm, md, lg, xl');

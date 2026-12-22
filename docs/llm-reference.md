@@ -213,6 +213,7 @@ The label defaults to the key's last segment, headline-cased.
 | `filterable(FilterType $type = FilterType::Text, array $options = [])` | Allows it in the filter builder; `$options` is required for `Select` |
 | `type(FilterType $type)` | Sets the filter type without making it filterable |
 | `align(string $align)` | `start` `center` `end` |
+| `hideBelow(string $breakpoint)` | Hides the column on screens narrower than `sm` (40rem), `md` (48rem), `lg` (64rem) or `xl` (80rem); any other value throws |
 | `numeric()` | Number type and end alignment |
 | `field(string $field)` | The database column, when it differs from the key |
 | `format(Closure $format)` | `fn (mixed $value, mixed $row)` — return a string, an `Htmlable`, or any JSON-safe value |

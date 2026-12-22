@@ -47,6 +47,35 @@
         overscroll-behavior-x: contain;
     }
 
+    /*
+     * Column::hideBelow() — the column leaves the table under the breakpoint,
+     * so a phone shows the essential columns instead of a sideways scroll.
+     * Tailwind's default breakpoints; media queries cannot read its tokens.
+     */
+    @media (width < 40rem) {
+        .me-table__cell--hide-below-sm {
+            display: none;
+        }
+    }
+
+    @media (width < 48rem) {
+        .me-table__cell--hide-below-md {
+            display: none;
+        }
+    }
+
+    @media (width < 64rem) {
+        .me-table__cell--hide-below-lg {
+            display: none;
+        }
+    }
+
+    @media (width < 80rem) {
+        .me-table__cell--hide-below-xl {
+            display: none;
+        }
+    }
+
     .me-table {
         width: 100%;
         border-collapse: separate;

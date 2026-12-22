@@ -2,6 +2,18 @@
     html {
         -webkit-text-size-adjust: 100%;
         -webkit-tap-highlight-color: transparent;
+        /* Inherited by every scroller: a slim thumb in the theme's line colour. */
+        scrollbar-color: var(--me-line-strong) transparent;
+    }
+
+    /*
+     * Slim scrollbars everywhere. Without this, Chrome on Linux and Windows
+     * draws the classic chunky bar with arrow buttons inside the sidebar,
+     * table viewports and dropdowns. `scrollbar-width` is not inherited, so it
+     * goes on every element, at zero specificity so any app rule wins.
+     */
+    :where(*) {
+        scrollbar-width: thin;
     }
 
     body {

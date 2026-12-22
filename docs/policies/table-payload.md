@@ -13,6 +13,7 @@ renderers speak exactly this; neither may extend it privately.
       "key": "name",
       "label": "Name",
       "align": "start",          // start | center | end
+      "hideBelow": null,         // null | sm | md | lg | xl — see "Responsive columns"
       "sortable": true,
       "searchable": true,
       "filterable": false,
@@ -106,3 +107,13 @@ Rows carry **JSON-safe values**, not markup. `null` stays `null`.
 - **P-11** — Fixtures in `tests/Fixtures/payloads/` are the executable form of
   this policy. The Pest suite asserts the PHP emits them; the Vue and React
   suites render from them. Neither side may edit a fixture alone.
+
+## Responsive columns
+
+`hideBelow` names the breakpoint under which the column leaves the table:
+`sm` (40rem), `md` (48rem), `lg` (64rem) or `xl` (80rem), Tailwind's defaults.
+Every renderer (Blade, Vue, React) puts `me-table__cell--hide-below-{bp}` on
+the column's header and cells, and the core stylesheet hides them under that
+width. Nothing else changes: the column stays sortable, searchable and
+filterable, and its values stay in the rows, so the filter builder still
+offers it on a phone.

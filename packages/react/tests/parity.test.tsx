@@ -56,8 +56,8 @@ it('renders the same shape in Vue and in React', async () => {
     // And it is a real table, not two empty ones agreeing with each other.
     expect(vueShape).toMatchObject({
         rows: [
-            [{ value: 'Ana Souza', className: '' }, { value: 'active', className: 'me-table__cell--end' }],
-            [{ value: 'Bruno Lima', className: '' }, { value: 'banned', className: 'me-table__cell--end' }],
+            [{ value: 'Ana Souza', className: '' }, { value: 'active', className: 'me-table__cell--end me-table__cell--hide-below-md' }],
+            [{ value: 'Bruno Lima', className: '' }, { value: 'banned', className: 'me-table__cell--end me-table__cell--hide-below-md' }],
         ],
         summary: 'Showing 1–2 of 2',
     })

@@ -89,6 +89,13 @@
         overflow-y: auto;
         overscroll-behavior: contain;
         padding: 0.75rem;
+        /* The menu's scrollbar shows only while the pointer or focus is in it. */
+        scrollbar-color: transparent transparent;
+    }
+
+    .me-sidebar__body:hover,
+    .me-sidebar__body:focus-within {
+        scrollbar-color: var(--me-line-strong) transparent;
     }
 
     .me-sidebar__footer {

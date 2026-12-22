@@ -128,6 +128,7 @@ export function MeTable({
         cx(
             column.align === 'end' && 'me-table__cell--end',
             column.align === 'center' && 'me-table__cell--center',
+            column.hideBelow && `me-table__cell--hide-below-${column.hideBelow}`,
         )
 
     const cell = (column: TableColumn, row: TableRow, index: number): ReactNode => {

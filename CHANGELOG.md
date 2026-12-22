@@ -6,6 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-21
+
+### Added
+
+- `Column::hideBelow('sm'|'md'|'lg'|'xl')` hides a column on narrower
+  screens, in the Blade, Vue and React tables alike, so a phone shows the
+  essential columns instead of a sideways scroll. The payload gains
+  `hideBelow` (null by default); an unknown breakpoint throws.
+
+### Changed
+
+- Scrollbars are slim and take the theme's line colour everywhere. In the
+  sidebar the thumb appears only while the pointer or focus is inside it.
+  Before, Chrome on Linux and Windows drew the classic bar with arrow buttons.
+
 ## [0.6.3] - 2026-12-21
 
 ### Fixed

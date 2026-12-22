@@ -19,6 +19,8 @@ export interface TableColumn {
     key: string
     label: string
     align: 'start' | 'center' | 'end'
+    /** Hidden on screens narrower than this breakpoint; null keeps it always. */
+    hideBelow?: 'sm' | 'md' | 'lg' | 'xl' | null
     sortable: boolean
     searchable: boolean
     filterable: boolean

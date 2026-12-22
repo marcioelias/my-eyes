@@ -59,10 +59,7 @@
             <thead>
                 <tr>
                     @foreach ($columns as $column)
-                        <th @class([
-                            'me-table__cell--end' => $column->alignment() === 'end',
-                            'me-table__cell--center' => $column->alignment() === 'center',
-                        ]) @if ($table->sortKey() === $column->key()) aria-sort="{{ $table->sortDirection() === 'asc' ? 'ascending' : 'descending' }}" @endif>
+                        <th @class($column->cellClasses()) @if ($table->sortKey() === $column->key()) aria-sort="{{ $table->sortDirection() === 'asc' ? 'ascending' : 'descending' }}" @endif>
                             @if ($column->isSortable())
                                 <button type="button" class="me-table__sort" wire:click="sortBy('{{ $column->key() }}')">
                                     <span>{{ $column->label() }}</span>
@@ -81,10 +78,7 @@
                     {{-- --me-row staggers the entry animation. --}}
                     <tr style="--me-row: {{ $index }}" wire:key="row-{{ data_get($row, 'id') ?? $index }}">
                         @foreach ($columns as $column)
-                            <td @class([
-                                'me-table__cell--end' => $column->alignment() === 'end',
-                                'me-table__cell--center' => $column->alignment() === 'center',
-                            ])>
+                            <td @class($column->cellClasses())>
                                 {{ $column->render($row) }}
                             </td>
                         @endforeach

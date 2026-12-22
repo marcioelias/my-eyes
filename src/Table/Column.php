@@ -10,6 +10,7 @@ use DateTimeInterface;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
+use InvalidArgumentException;
 use JsonSerializable;
 use MyEyes\Filters\Condition;
 use MyEyes\Filters\FilterType;
@@ -24,6 +25,9 @@ use MyEyes\Filters\Operator;
  */
 final class Column
 {
+    /** @var list<string> */
+    public const array BREAKPOINTS = ['sm', 'md', 'lg', 'xl'];
+
     private string $label;
 
     private bool $sortable = false;
@@ -35,6 +39,12 @@ final class Column
     private FilterType $type = FilterType::Text;
 
     private string $align = 'start';
+
+    /**
+     * Below this breakpoint the column is hidden (sm, md, lg or xl), so a
+     * table keeps its essential columns on a phone instead of scrolling.
+     */
+    private ?string $hideBelow = null;
 
     /** @var array<string|int, string> */
     private array $options = [];
@@ -110,6 +120,42 @@ final class Column
     }
 
     /** Numbers read better right-aligned with matching digit widths. */
+    /**
+     * Hide the column on screens narrower than the breakpoint: sm (40rem),
+     * md (48rem), lg (64rem) or xl (80rem), Tailwind's defaults.
+     */
+    public function hideBelow(string $breakpoint): self
+    {
+        if (! in_array($breakpoint, self::BREAKPOINTS, true)) {
+            throw new InvalidArgumentException(
+                "Column [{$this->key}] cannot hide below [{$breakpoint}]: use one of ".implode(', ', self::BREAKPOINTS).'.'
+            );
+        }
+
+        $this->hideBelow = $breakpoint;
+
+        return $this;
+    }
+
+    public function hiddenBelow(): ?string
+    {
+        return $this->hideBelow;
+    }
+
+    /**
+     * The cell classes every renderer applies: alignment and responsive hiding.
+     *
+     * @return array<string, bool>
+     */
+    public function cellClasses(): array
+    {
+        return [
+            'me-table__cell--end' => $this->align === 'end',
+            'me-table__cell--center' => $this->align === 'center',
+            "me-table__cell--hide-below-{$this->hideBelow}" => $this->hideBelow !== null,
+        ];
+    }
+
     public function numeric(): self
     {
         $this->type = FilterType::Number;
@@ -385,7 +431,7 @@ final class Column
      * The column's description in the payload, for clients that render from
      * data rather than from markup.
      *
-     * @return array{key: string, label: string, align: string, sortable: bool, searchable: bool, filterable: bool, html: bool}
+     * @return array{key: string, label: string, align: string, hideBelow: ?string, sortable: bool, searchable: bool, filterable: bool, html: bool}
      */
     public function toPayload(): array
     {
@@ -393,6 +439,7 @@ final class Column
             'key' => $this->key,
             'label' => $this->label,
             'align' => $this->align,
+            'hideBelow' => $this->hideBelow,
             'sortable' => $this->sortable,
             'searchable' => $this->searchable,
             'filterable' => $this->filterable,

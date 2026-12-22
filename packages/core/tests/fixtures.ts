@@ -10,7 +10,7 @@ import type { TablePayload } from '../src/index.js'
 export const tablePayload = (overrides: Partial<TablePayload> = {}): TablePayload => ({
     columns: [
         { key: 'name', label: 'Name', align: 'start', sortable: true, searchable: true, filterable: false, html: false },
-        { key: 'status', label: 'Status', align: 'end', sortable: false, searchable: false, filterable: false, html: false },
+        { key: 'status', label: 'Status', align: 'end', hideBelow: 'md', sortable: false, searchable: false, filterable: false, html: false },
     ],
     rows: [
         { name: 'Ana Souza', status: 'active' },

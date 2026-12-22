@@ -46,6 +46,18 @@ describe('rendering', () => {
         expect(wrapper.findAll('tbody td')[1]?.classes()).toContain('me-table__cell--end')
     })
 
+    it('marks the header and cells of a column hidden below a breakpoint', async () => {
+        const wrapper = mount(MeTable, {
+            props: { endpoint: '/table', fetcher: fetcherFor(payload()), syncUrl: false },
+        })
+
+        await settle()
+
+        expect(wrapper.findAll('thead th')[1]?.classes()).toContain('me-table__cell--hide-below-md')
+        expect(wrapper.findAll('tbody td')[1]?.classes()).toContain('me-table__cell--hide-below-md')
+        expect(wrapper.findAll('tbody td')[0]?.classes().join(' ')).not.toContain('hide-below')
+    })
+
     it('shows the empty state when there are no rows', async () => {
         const wrapper = mount(MeTable, {
             props: {
