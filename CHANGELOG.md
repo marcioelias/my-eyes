@@ -6,6 +6,26 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.6] - 2026-12-23
+
+### Fixed
+
+- Scrolling the custom select's list by touch chose the option under the
+  finger and closed the panel. Options are now chosen on click, not on
+  pointerdown.
+- Opening the custom select did not focus its search field: the panel was
+  still transitioning from `visibility: hidden`, and browsers ignore `focus()`
+  on a hidden element.
+- On phones, the on-screen keyboard covered the custom select's bottom sheet.
+  The sheet now sits above the keyboard and fits the visible height.
+- The filter panel was clipped by the table shell when the table was short,
+  hiding its Apply button. On phones it now opens in the flow of the page
+  instead of floating over it.
+- The Vue, React and Livewire filter panels stayed open over the results after
+  applying.
+- iOS no longer zooms the page when a field of the filter builder or the
+  custom select's search is focused.
+
 ## [0.6.5] - 2026-12-21
 
 ### Fixed
