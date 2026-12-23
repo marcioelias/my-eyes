@@ -366,7 +366,7 @@ export const MeCheckbox = forwardRef<HTMLInputElement, MeCheckboxProps>(function
 
 export interface MeRadioProps
     extends FieldProps,
-        Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'id' | 'name' | 'type' | 'checked'> {
+        Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'id' | 'name' | 'type' | 'checked' | 'required'> {
     value?: string | number | null
     onValueChange?: (value: string | number) => void
     /** The value this option carries. */
@@ -423,7 +423,7 @@ export const MeRadio = forwardRef<HTMLInputElement, MeRadioProps>(function MeRad
 
 export interface MeSwitchProps
     extends FieldProps,
-        Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'id' | 'name' | 'type' | 'checked' | 'size'> {
+        Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'id' | 'name' | 'type' | 'checked' | 'size' | 'required'> {
     value?: boolean
     onValueChange?: (value: boolean) => void
     switchValue?: string

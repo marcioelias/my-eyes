@@ -28,7 +28,7 @@
     "@my-eyes/core": "^0.6.6",
     "@types/react": "^19.2.0",
     "react": "^19.2.0",
-    "typescript": "^5.7.0"
+    "typescript": "^7.1.2"
   },
   "keywords": [
     "react",
