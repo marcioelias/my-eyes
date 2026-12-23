@@ -6,6 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.7] - 2026-12-23
+
+### Fixed
+
+- `v-model` on the Vue `MeSelect`, `MeSelectField`, `MeRadio` and `MeCheckbox`
+  is typed after the value bound to it. Binding a plain `string`, a list or a
+  union was an error under `@vue/content-mapper`, which checks both directions
+  of a `v-model`. Types only.
+
+### Changed
+
+- The packages are compiled with TypeScript 7. The emitted code is equivalent.
+
 ## [0.6.6] - 2026-12-23
 
 ### Fixed

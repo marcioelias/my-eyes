@@ -1,6 +1,6 @@
 {
   "name": "@my-eyes/core",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "Design tokens, component styles and headless behaviours shared by every my-eyes frontend",
   "type": "module",
   "files": [

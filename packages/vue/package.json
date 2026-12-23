@@ -1,6 +1,6 @@
 {
   "name": "@my-eyes/vue",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "my-eyes components for Vue 3 — the same design system and the same server-driven table",
   "type": "module",
   "files": [
@@ -21,11 +21,11 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "peerDependencies": {
-    "@my-eyes/core": "^0.6.6",
+    "@my-eyes/core": "^0.6.7",
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@my-eyes/core": "^0.6.6",
+    "@my-eyes/core": "^0.6.7",
     "typescript": "^7.1.2",
     "vue": "^3.5.0"
   },
