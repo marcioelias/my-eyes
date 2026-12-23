@@ -197,6 +197,49 @@
     }
 
     @media (max-width: 767px) {
+        /*
+         * On a phone the builder opens in the flow and pushes the table down.
+         * Floating, it covered the page, scrolled inside the scrolling page and
+         * was clipped by the table shell whenever the table was short.
+         */
+        .me-filters-wrap[data-open='true'] {
+            flex-basis: 100%;
+            flex-wrap: wrap;
+        }
+
+        .me-filters-panel {
+            position: static;
+            display: none;
+            width: 100%;
+            margin-top: 0.75rem;
+            border: 0;
+            background: none;
+            box-shadow: none;
+            transition: none;
+        }
+
+        .me-filters-wrap[data-open='true'] > .me-filters-panel {
+            display: block;
+            transform: none;
+        }
+
+        .me-filters-panel__body {
+            max-height: none;
+            padding: 0;
+            overflow: visible;
+        }
+
+        .me-filters-panel .me-filters {
+            padding: 0;
+            border: 0;
+            background: none;
+        }
+
+        /* iOS zooms the page into any focused field under 16px. */
+        .me-filters .me-input {
+            font-size: 1rem;
+        }
+
         /* Stacked rows need their own labels, since the columns are gone. */
         .me-filters__row {
             position: relative;

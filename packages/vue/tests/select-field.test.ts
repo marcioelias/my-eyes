@@ -66,10 +66,32 @@ describe('MeSelectField', () => {
         const wrapper = mount(MeSelectField, { props: { name: 'category', modelValue: '', options } })
         await settle()
 
-        wrapper.findAll('[role=option]')[0].element.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+        wrapper.findAll('[role=option]')[0].element.dispatchEvent(new Event('click', { bubbles: true }))
         await settle()
 
         expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['1'])
         expect(label(wrapper)).toBe('Food')
+    })
+
+    it('does not choose an option when a finger lands on it to scroll', async () => {
+        const wrapper = mount(MeSelectField, { props: { name: 'category', modelValue: '', options } })
+        await settle()
+
+        const option = wrapper.findAll('[role=option]')[0].element
+        option.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+        option.dispatchEvent(new Event('pointercancel', { bubbles: true }))
+        await settle()
+
+        expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    })
+
+    it('focuses the search field as it opens', async () => {
+        const wrapper = mount(MeSelectField, { attachTo: document.body, props: { name: 'category', modelValue: '', options } })
+        await settle()
+
+        ;(wrapper.find('[data-me-select-trigger]').element as HTMLElement).click()
+
+        expect(document.activeElement).toBe(wrapper.find('[data-me-select-search]').element)
+        wrapper.unmount()
     })
 })

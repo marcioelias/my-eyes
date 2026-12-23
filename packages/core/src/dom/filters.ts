@@ -394,7 +394,7 @@ export function initFilterPanels(root: ParentNode = document): void {
             return
         }
 
-        createDismissable({
+        const dismissable = createDismissable({
             trigger,
             panel,
             // Clicking inside the builder (selects, inputs) must not close it,
@@ -408,5 +408,14 @@ export function initFilterPanels(root: ParentNode = document): void {
         })
 
         wrap.dataset.open = 'false'
+
+        /*
+         * Applying is the end of the interaction: get out of the way of the
+         * results. Clearing is not — in Blade it still needs an apply after it.
+         */
+        panel.querySelector('[data-me-filter-apply]')?.addEventListener('click', () => {
+            dismissable.close()
+            trigger.focus({ preventScroll: true })
+        })
     })
 }

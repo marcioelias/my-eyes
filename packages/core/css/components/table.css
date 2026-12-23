@@ -17,6 +17,11 @@
         overflow: hidden;
     }
 
+    /* The clip rounds the corners; it must not cut the open filter panel too. */
+    .me-table-shell:has(.me-filters-wrap[data-open='true']) {
+        overflow: visible;
+    }
+
     .me-table-toolbar {
         display: flex;
         flex-direction: column;

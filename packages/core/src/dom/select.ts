@@ -60,13 +60,16 @@ function setup(container: HTMLElement): void {
         shift: true,
         onChange: (open) => {
             container.dataset.open = String(open)
+            followViewport(open)
 
             if (open) {
                 // Start the highlight on the first selected option, so arrows
                 // continue from where the user left off.
                 activeIndex = visible.findIndex((option) => selected.includes(option.value))
                 renderList()
-                search?.focus()
+                // Synchronous on purpose: iOS only raises the keyboard for a focus()
+                // made inside the tap itself.
+                search?.focus({ preventScroll: true })
             } else if (search) {
                 search.value = ''
                 visible = options
@@ -74,6 +77,38 @@ function setup(container: HTMLElement): void {
             }
         },
     })
+
+    /*
+     * The on-screen keyboard shrinks the visual viewport but not the layout
+     * one, so a sheet fixed to the bottom edge ends up behind it. CSS cannot
+     * see the keyboard; these two properties tell it.
+     */
+    const measureViewport = (): void => {
+        const viewport = window.visualViewport
+
+        if (!viewport || !panel.isConnected) {
+            followViewport(false)
+
+            return
+        }
+
+        // Pinch-zoom also shrinks the visual viewport, and is not a keyboard.
+        const covered = viewport.scale > 1 ? 0 : window.innerHeight - viewport.height - viewport.offsetTop
+
+        panel.style.setProperty('--me-keyboard', `${Math.max(0, Math.round(covered))}px`)
+        panel.style.setProperty('--me-visible-height', `${Math.round(viewport.height)}px`)
+    }
+
+    const followViewport = (follow: boolean): void => {
+        window.visualViewport?.removeEventListener('resize', measureViewport)
+        window.visualViewport?.removeEventListener('scroll', measureViewport)
+
+        if (follow && window.visualViewport) {
+            window.visualViewport.addEventListener('resize', measureViewport)
+            window.visualViewport.addEventListener('scroll', measureViewport)
+            measureViewport()
+        }
+    }
 
     const renderValue = (): void => {
         valueLabel.textContent = summarise(options, selected, placeholder, t('select.selected'))
@@ -163,12 +198,12 @@ function setup(container: HTMLElement): void {
         item.append(body)
 
         if (!option.disabled) {
-            // pointerdown, not click: it fires before the search input loses
-            // focus, which would otherwise close the panel first.
-            item.addEventListener('pointerdown', (event) => {
-                event.preventDefault()
-                choose(option)
-            })
+            // Keeps focus (and the phone's keyboard) in the search field.
+            item.addEventListener('mousedown', (event) => event.preventDefault())
+
+            // click, not pointerdown: a finger that lands on an option to scroll
+            // the list also fires pointerdown, and would choose it.
+            item.addEventListener('click', () => choose(option))
         }
 
         return item

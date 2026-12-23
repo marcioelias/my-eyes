@@ -114,6 +114,16 @@
         opacity: 1;
         visibility: visible;
         transform: translate(var(--me-shift, 0px), 0);
+
+        /*
+         * Visible at once when opening. While visibility is transitioning the
+         * panel still computes as hidden, and focus() on the search field is
+         * silently ignored.
+         */
+        transition:
+            opacity var(--me-transition),
+            transform var(--me-transition),
+            visibility 0s;
     }
 
     .me-select-panel[data-placement='top'] {
@@ -248,8 +258,10 @@
             position: fixed;
             inset-inline: 0.5rem;
             top: auto;
-            bottom: 0.5rem;
-            max-height: 65vh;
+
+            /* Both properties are written by the binding while the sheet is open. */
+            bottom: calc(0.5rem + var(--me-keyboard, 0px));
+            max-height: min(65vh, calc(var(--me-visible-height, 100vh) - 1rem));
             border-radius: var(--me-radius-lg);
             transform: translateY(0.5rem);
         }
@@ -261,7 +273,12 @@
 
         .me-select-panel[data-placement='top'] {
             top: auto;
-            bottom: 0.5rem;
+            bottom: calc(0.5rem + var(--me-keyboard, 0px));
+        }
+
+        /* iOS zooms the page into any focused field under 16px. */
+        .me-select-search .me-input {
+            font-size: 1rem;
         }
 
         /* Comfortable touch targets once the list is a sheet. */
