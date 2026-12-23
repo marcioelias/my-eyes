@@ -32,6 +32,30 @@ type FieldProps = {
     name: string | null
 }
 
+/**
+ * Types a control's v-model after the value bound to it.
+ *
+ * The control emits what its props allow at large — a select may emit a string
+ * or a list — while the page binds one of them: a list only with `multiple`, a
+ * union only with the options it offers. Vue's checker compares both sides of a
+ * v-model, so without this every binding narrower than the emit is an error.
+ * Types only; the component is returned untouched.
+ */
+type ModelComponent<C extends abstract new (...args: never[]) => { $props: unknown }, Base> = Omit<C, never> &
+    (new <T extends Base>(
+        props: ModelProps<InstanceType<C>['$props'], T>,
+    ) => Omit<InstanceType<C>, '$props'> & { $props: ModelProps<InstanceType<C>['$props'], T> })
+
+type ModelProps<P, T> = Omit<P, 'modelValue' | 'onUpdate:modelValue'> & {
+    modelValue?: T
+    'onUpdate:modelValue'?: (value: T) => unknown
+}
+
+const followsModel =
+    <Base>() =>
+    <C extends abstract new (...args: never[]) => { $props: unknown }>(component: C): ModelComponent<C, Base> =>
+        component as unknown as ModelComponent<C, Base>
+
 const fieldProps = {
     label: { type: String as PropType<string | null>, default: null },
     hint: { type: String as PropType<string | null>, default: null },
@@ -167,7 +191,7 @@ function toPairs(options: Options): Array<{ value: string; label: string }> {
         : Object.entries(options).map(([value, label]) => ({ value, label }))
 }
 
-export const MeSelect = defineComponent({
+export const MeSelect = followsModel<string | number | string[] | null>()(defineComponent({
     name: 'MeSelect',
 
     props: {
@@ -234,9 +258,9 @@ export const MeSelect = defineComponent({
             )
         }
     },
-})
+}))
 
-export const MeCheckbox = defineComponent({
+export const MeCheckbox = followsModel<boolean | string[]>()(defineComponent({
     name: 'MeCheckbox',
 
     props: {
@@ -292,9 +316,9 @@ export const MeCheckbox = defineComponent({
             ])
         }
     },
-})
+}))
 
-export const MeRadio = defineComponent({
+export const MeRadio = followsModel<string | number | null>()(defineComponent({
     name: 'MeRadio',
 
     props: {
@@ -326,7 +350,7 @@ export const MeRadio = defineComponent({
             ])
         }
     },
-})
+}))
 
 export const MeSwitch = defineComponent({
     name: 'MeSwitch',
@@ -400,7 +424,7 @@ export interface SelectFieldOption {
  * groups. For a plain list of values prefer MeSelect: the native element gets
  * the platform picker on mobile and costs nothing.
  */
-export const MeSelectField = defineComponent({
+export const MeSelectField = followsModel<string | string[] | null>()(defineComponent({
     name: 'MeSelectField',
 
     props: {
@@ -518,7 +542,7 @@ export const MeSelectField = defineComponent({
             )
         }
     },
-})
+}))
 
 /**
  * Numeric input.
