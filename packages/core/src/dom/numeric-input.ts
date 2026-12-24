@@ -18,6 +18,9 @@ import { bind, documentLocale, emitInput, readBoolean, readNumber, readString, s
  * The server therefore never has to parse a localised string, and the raw value
  * is already correct on first render — so a form still submits the initial
  * value if JavaScript never runs.
+ *
+ * The hidden one is the source of truth. When the application writes to it — a
+ * v-model, a controlled value, a Livewire render — the visible one is redrawn.
  */
 
 const seen = new WeakSet<Element>()
@@ -54,8 +57,12 @@ function setup(container: HTMLElement): void {
 
     const currentValue = (): number | null => parseNumeric(hidden.value, 'en')
 
+    // The raw value the display stands for, to tell our own writes from others'.
+    let shown: number | null = null
+
     const commit = (value: number | null, formatDisplay: boolean): void => {
         if (value === null) {
+            shown = null
             setNativeValue(hidden, '')
             if (formatDisplay) {
                 display.value = ''
@@ -69,6 +76,7 @@ function setup(container: HTMLElement): void {
         const clamped = clampNumeric(value, options.min, options.max)
         const rounded = options.decimals === undefined ? clamped : Number(clamped.toFixed(options.decimals))
 
+        shown = rounded
         setNativeValue(hidden, String(rounded))
 
         if (formatDisplay) {
@@ -105,6 +113,8 @@ function setup(container: HTMLElement): void {
     display.addEventListener('blur', () => {
         const parsed = parseNumeric(display.value, options.locale)
         commit(parsed, true)
+        // The bound input never has focus, so wire:model.blur needs to be told.
+        hidden.dispatchEvent(new FocusEvent('blur'))
     })
 
     display.addEventListener('keydown', (event: KeyboardEvent) => {
@@ -126,10 +136,28 @@ function setup(container: HTMLElement): void {
         display.focus()
     })
 
-    // Format whatever the server rendered, without firing change events.
-    const initial = currentValue()
-    if (initial !== null) {
-        display.value = formatNumeric(initial, options)
+    const draw = (): void => {
+        shown = currentValue()
+        display.value = shown === null ? '' : formatNumeric(shown, options)
+        updateStepperState(shown)
     }
-    updateStepperState(initial)
+
+    // Format whatever the server rendered, without firing change events.
+    if (currentValue() === null) {
+        updateStepperState(null)
+    } else {
+        draw()
+    }
+
+    /*
+     * On a hidden input the value property reflects the attribute, so this sees
+     * every write, whichever framework makes it. A write that leaves the number
+     * as it is — our own commit, or the application echoing it back — is
+     * skipped: redrawing then would move the caret of whoever is typing.
+     */
+    new MutationObserver(() => {
+        if (currentValue() !== shown) {
+            draw()
+        }
+    }).observe(hidden, { attributes: true, attributeFilter: ['value'] })
 }

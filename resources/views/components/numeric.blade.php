@@ -24,11 +24,16 @@
     ("1.234,56") and a hidden one carrying the field name and the raw value
     ("1234.56"). The server therefore never parses a localised string, and the
     submitted value is already correct before any JavaScript runs.
+
+    wire:model goes to the hidden one for the same reason: the component's
+    property holds the raw value, not the text on screen. The model then owns
+    the value, so a re-render must not reset it: hence wire:ignore.self.
 --}}
 
 @php
     $id ??= $name;
     $error ??= $name ? $errors->first($name) : null;
+    $model = $attributes->whereStartsWith('wire:model');
     $value = $name ? old($name, $value) : $value;
     $locale ??= config('my-eyes.locale') ?? str_replace('_', '-', app()->getLocale());
 @endphp
@@ -49,7 +54,7 @@
         @endif
 
         <input
-            {{ $attributes->class(['me-input', 'me-input--numeric']) }}
+            {{ $attributes->whereDoesntStartWith('wire:model')->class(['me-input', 'me-input--numeric']) }}
             type="text"
             inputmode="decimal"
             autocomplete="off"
@@ -76,6 +81,8 @@
 
         <input
             type="hidden"
+            {{ $model }}
+            @if ($model->isNotEmpty()) wire:ignore.self @endif
             data-me-numeric-value
             @if ($name) name="{{ $name }}" @endif
             value="{{ $value }}"

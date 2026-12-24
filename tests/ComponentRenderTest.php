@@ -91,6 +91,16 @@ it('renders a numeric input with a formatted display and a raw hidden value', fu
         ->toContain('me-stepper');
 });
 
+it('binds wire:model to the raw value of a numeric input, not to its text', function () {
+    $html = Blade::render('<x-me::numeric name="price" wire:model.live="price" class="wide" />');
+
+    preg_match('/<input[^>]*data-me-numeric-display[^>]*>/', $html, $display);
+    preg_match('/<input[^>]*data-me-numeric-value[^>]*>/', $html, $hidden);
+
+    expect($display[0])->not->toContain('wire:')->toContain('wide')
+        ->and($hidden[0])->toContain('wire:model.live="price"')->toContain('wire:ignore.self');
+});
+
 it('marks the selected option in a select', function () {
     $html = Blade::render(
         '<x-me::select name="status" :options="$options" selected="paid" placeholder="Choose" />',
