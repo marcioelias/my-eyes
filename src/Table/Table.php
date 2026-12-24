@@ -282,7 +282,7 @@ final class Table implements Jsonable
                 }
 
                 $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\%', '\_'], $term);
-                $nested->orWhere($column->target(), 'like', "%{$escaped}%");
+                $nested->orWhereLike($column->target(), "%{$escaped}%");
             }
         });
     }

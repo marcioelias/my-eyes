@@ -120,6 +120,8 @@ which are merged onto its root element.
   `warning` `info`
 - `size` (button): `xs` `sm` `md` `lg` · `size` (input): `sm` `md` `lg`
 - `align` (column): `start` `center` `end`
+- `x-me::numeric` submits, and hands to `wire:model`, the raw value
+  (`1234.56`), never the localised text.
 
 ### Icon names
 
@@ -241,6 +243,9 @@ Read-only: `key()` `target()` `label()` `isSortable()` `isFilterable()`
 | `Boolean` | `eq` |
 
 **The operator for "equals" is `eq`, not `equals`.**
+
+Text operators and the quick search ignore case on every database (`ilike` on
+PostgreSQL).
 
 Security: a condition naming a column that is not filterable, or an operator
 its type does not offer, is dropped. A crafted URL cannot filter or sort on a

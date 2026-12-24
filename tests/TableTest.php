@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use MyEyes\Filters\FilterSet;
 use MyEyes\Filters\FilterType;
 use MyEyes\Table\Column;
 use MyEyes\Table\Table;
@@ -223,4 +225,35 @@ it('exposes a filter schema limited to filterable columns', function () {
     $status = collect($schema)->firstWhere('key', 'status');
     expect($status['options'])->toBe(['active' => 'Active', 'banned' => 'Banned']);
     expect(collect($status['operators'])->pluck('value'))->toContain('eq')->not->toContain('contains');
+});
+
+it('ignores case on PostgreSQL, where LIKE does not', function () {
+    // Compiling needs no server: the connection is only opened to run a query.
+    config()->set('database.connections.pgsql', ['driver' => 'pgsql', 'database' => 'none', 'prefix' => '']);
+
+    $filters = array_map(
+        static fn (string $operator): array => ['field' => 'name', 'operator' => $operator, 'values' => ['ANA']],
+        ['contains', 'not_contains', 'starts', 'ends'],
+    );
+    $columns = ['name' => Column::make('name')->searchable()->filterable(FilterType::Text)];
+
+    $filterSql = FilterSet::fromRequest(Request::create('/records', 'GET', ['filters' => $filters]), $columns)
+        ->apply(Record::on('pgsql'), $columns)
+        ->toSql();
+
+    expect(substr_count($filterSql, 'ilike '))->toBe(4)
+        ->and(substr_count($filterSql, 'not ilike '))->toBe(1)
+        ->and($filterSql)->not->toContain(' like ');
+
+    // Pretending still opens the connection, so it is handed one that works.
+    $connection = Record::on('pgsql')->getConnection();
+    $connection->setPdo(DB::connection()->getPdo())->setReadPdo(null);
+
+    $queries = $connection->pretend(
+        fn () => Table::make(Record::on('pgsql'), $columns)
+            ->forRequest(Request::create('/records', 'GET', ['q' => 'ANA']))
+            ->rows()
+    );
+
+    expect($queries[0]['query'])->toContain(' ilike ')->not->toContain(' like ');
 });
