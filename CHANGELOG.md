@@ -6,6 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.8] - 2026-12-23
+
+### Fixed
+
+- The numeric input kept showing the old number when the application changed
+  its value: a form reset, a value loaded later, a Livewire render. The text
+  on screen now follows the raw value in all four renderers, and is left alone
+  while someone is typing.
+- `wire:model` on `x-me::numeric` was bound to the text on screen, so the
+  component received `1.234,56` and showed unformatted numbers. It is now bound
+  to the raw value and receives `1234.56`. Remove any parsing of the localised
+  text you do in the component.
+- The table's search and its text filters were case-sensitive on PostgreSQL.
+  They now ignore case, as they already did on MySQL and SQLite.
+
 ## [0.6.7] - 2026-12-23
 
 ### Fixed
@@ -328,7 +343,8 @@ All notable changes to this project are documented here. The format follows
   Composer refuses to install the earlier versions — supporting them would
   produce an unsolvable dependency set rather than a working install.
 
-[Unreleased]: https://github.com/marcioelias/my-eyes/compare/v0.6.2...HEAD
+[Unreleased]: https://github.com/marcioelias/my-eyes/compare/v0.6.8...HEAD
+[0.6.8]: https://github.com/marcioelias/my-eyes/compare/v0.6.7...v0.6.8
 [0.6.2]: https://github.com/marcioelias/my-eyes/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/marcioelias/my-eyes/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/marcioelias/my-eyes/compare/v0.5.0...v0.6.0
