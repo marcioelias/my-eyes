@@ -14,6 +14,7 @@ export { MeFilters, type MeFiltersProps } from './MeFilters.js'
 export { MePagination, type MePaginationProps } from './MePagination.js'
 export { useTable, type UseTable } from './useTable.js'
 export { useTheme, type UseTheme } from './useTheme.js'
+export { MeTabs, type MeTabsProps, type Tab } from './navigation.js'
 
 /*
  * The authentication screens — whole pages rather than components, and the

@@ -14,6 +14,7 @@ export { MeFilters } from './MeFilters.js'
 export { MePagination } from './MePagination.js'
 export { useTable, type UseTable } from './useTable.js'
 export { useTheme, type UseTheme } from './useTheme.js'
+export { MeTabs, type Tab } from './navigation.js'
 
 export {
     MeAlert,
