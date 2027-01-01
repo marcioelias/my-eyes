@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] - 2027-01-01
+
+### Added
+
+- `MeTabs`, and the `x-me::tabs` Blade component: tabs over switchable panels,
+  with a tablist, roving focus and the arrow keys (Left/Right, Home/End).
+  Selection lives in `@my-eyes/core`, so a tab behaves identically in Blade,
+  Vue and React, and every panel stays mounted — a form keeps its state across
+  a switch.
+
 ## [0.6.8] - 2026-12-23
 
 ### Fixed

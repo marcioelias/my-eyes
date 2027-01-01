@@ -7,6 +7,7 @@ import { initNumericInputs } from './dom/numeric-input.js'
 import { initPasskeys } from './dom/passkeys.js'
 import { initSelects } from './dom/select.js'
 import { initShell } from './dom/shell.js'
+import { initTabs } from './dom/tabs.js'
 import { initToasts } from './dom/toast.js'
 import { initTooltips } from './dom/tooltip.js'
 import { initUploads } from './dom/upload.js'
@@ -41,6 +42,7 @@ export { initNumericInputs } from './dom/numeric-input.js'
 export { initPasskeys } from './dom/passkeys.js'
 export { initSelects } from './dom/select.js'
 export { initShell } from './dom/shell.js'
+export { initTabs } from './dom/tabs.js'
 export { initToasts } from './dom/toast.js'
 export { initTooltips } from './dom/tooltip.js'
 export { initUploads } from './dom/upload.js'
@@ -58,6 +60,7 @@ export function initMyEyes(root: ParentNode = document): void {
 
     initShell(root)
     initDropdowns(root)
+    initTabs(root)
     initNumericInputs(root)
     initUploads(root)
     initDismissables(root)

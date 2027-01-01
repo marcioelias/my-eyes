@@ -1,0 +1,67 @@
+/*
+ * Tabs.
+ *
+ * A horizontal tablist over switchable panels. The selected tab carries the
+ * accent on its foreground and a 2px underline — the same soft, no-fill accent
+ * the rest of the chrome uses. Colour comes from role tokens, so the selected
+ * state reads correctly in every theme without a dark-mode block.
+ *
+ * Behaviour (selection, roving focus, arrow keys) lives in
+ * `@my-eyes/core` `dom/tabs.ts`; this file only dresses the markup it expects.
+ */
+@layer components {
+    .me-tabs {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .me-tabs__list {
+        display: flex;
+        gap: 0.25rem;
+        margin-bottom: 1rem;
+        overflow-x: auto;
+        border-bottom: 1px solid color-mix(in oklch, var(--color-content-subtle) 40%, transparent);
+    }
+
+    .me-tabs__tab {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: none;
+        font: inherit;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: inherit;
+        cursor: pointer;
+        opacity: 0.7;
+        transition:
+            opacity 150ms,
+            border-color 150ms,
+            color 150ms;
+    }
+
+    .me-tabs__tab:hover {
+        opacity: 1;
+    }
+
+    .me-tabs__tab[aria-selected='true'] {
+        color: var(--color-primary-500);
+        border-color: var(--color-primary-500);
+        opacity: 1;
+    }
+
+    .me-tabs__icon {
+        width: 1.125rem;
+        height: 1.125rem;
+        flex-shrink: 0;
+    }
+
+    .me-tabs__panel:focus {
+        outline: none;
+    }
+}

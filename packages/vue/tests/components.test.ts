@@ -674,3 +674,48 @@ describe('MeIcon escape hatch and unknown names', () => {
         expect(mount(MeIcon, { props: { name: 'check' } }).find('path').exists()).toBe(true)
     })
 })
+
+import { MeTabs } from '../src/index.js'
+
+const flush = (): Promise<void> => new Promise((resolve) => setTimeout(resolve))
+
+describe('MeTabs', () => {
+    const tabs = [
+        { key: 'one', label: 'One', icon: 'home' },
+        { key: 'two', label: 'Two' },
+    ]
+
+    it('renders the tablist and shows only the first panel', () => {
+        const wrapper = mount(MeTabs, {
+            props: { tabs, label: 'Sections' },
+            slots: { one: () => 'PANEL ONE', two: () => 'PANEL TWO' },
+            attachTo: document.body,
+        })
+
+        const buttons = wrapper.findAll('.me-tabs__tab')
+        expect(buttons).toHaveLength(2)
+        expect(buttons[0]!.attributes('role')).toBe('tab')
+        expect(buttons[0]!.attributes('aria-selected')).toBe('true')
+        expect(wrapper.find('[data-me-tab-panel="one"]').attributes('hidden')).toBeUndefined()
+        expect(wrapper.find('[data-me-tab-panel="two"]').attributes('hidden')).toBeDefined()
+
+        wrapper.unmount()
+    })
+
+    it('switches panels on click and reports the key', async () => {
+        const wrapper = mount(MeTabs, {
+            props: { tabs },
+            slots: { one: () => 'A', two: () => 'B' },
+            attachTo: document.body,
+        })
+
+        await wrapper.find('[data-me-tab="two"]').trigger('click')
+        expect(wrapper.find('[data-me-tab-panel="two"]').attributes('hidden')).toBeUndefined()
+        expect(wrapper.find('[data-me-tab-panel="one"]').attributes('hidden')).toBeDefined()
+
+        await flush()
+        expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['two'])
+
+        wrapper.unmount()
+    })
+})

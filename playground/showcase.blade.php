@@ -111,6 +111,24 @@
             <x-me::upload name="showcase_files" label="Attachments" accept="image/*,.pdf" :max-size="2097152" multiple />
         </x-me::card>
 
+        <x-me::card title="Tabs" description="Switchable panels over one tablist — click or the arrow keys move, and every panel keeps its state.">
+            <x-me::tabs :tabs="[
+                ['key' => 'account', 'label' => 'Account', 'icon' => 'user'],
+                ['key' => 'billing', 'label' => 'Billing', 'icon' => 'credit-card'],
+                ['key' => 'team', 'label' => 'Team', 'icon' => 'users'],
+            ]" label="Settings sections">
+                <x-slot:account>
+                    <p class="me-hint">Profile, password and the rest of the account live here.</p>
+                </x-slot:account>
+                <x-slot:billing>
+                    <p class="me-hint">Plan, invoices and the card on file.</p>
+                </x-slot:billing>
+                <x-slot:team>
+                    <p class="me-hint">People, roles and pending invitations.</p>
+                </x-slot:team>
+            </x-me::tabs>
+        </x-me::card>
+
         <x-me::card title="Feedback" description="Tinted rather than saturated, so a busy page stays calm.">
             <div class="me-stack">
                 <x-me::alert variant="primary" title="Heads up">A neutral, informative message.</x-me::alert>

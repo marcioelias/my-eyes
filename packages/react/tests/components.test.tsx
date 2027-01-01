@@ -415,3 +415,36 @@ describe('overlays and shell', () => {
         expect(broken.container.querySelector('.me-error-page--danger')).not.toBeNull()
     })
 })
+
+import { MeTabs } from '../src/index.js'
+
+const flushReact = (): Promise<void> => new Promise((resolve) => setTimeout(resolve))
+
+describe('MeTabs', () => {
+    const tabs = [
+        { key: 'one', label: 'One', icon: 'home', panel: 'PANEL ONE' },
+        { key: 'two', label: 'Two', panel: 'PANEL TWO' },
+    ]
+
+    it('renders the tablist and shows only the first panel', () => {
+        const { container } = render(<MeTabs tabs={tabs} label="Sections" />)
+
+        const buttons = container.querySelectorAll('.me-tabs__tab')
+        expect(buttons).toHaveLength(2)
+        expect(buttons[0]!.getAttribute('aria-selected')).toBe('true')
+        expect(container.querySelector<HTMLElement>('[data-me-tab-panel="one"]')!.hidden).toBe(false)
+        expect(container.querySelector<HTMLElement>('[data-me-tab-panel="two"]')!.hidden).toBe(true)
+    })
+
+    it('switches panels on click and reports the key', async () => {
+        const onValueChange = vi.fn()
+        const { container } = render(<MeTabs tabs={tabs} onValueChange={onValueChange} />)
+
+        fireEvent.click(container.querySelector('[data-me-tab="two"]')!)
+        expect(container.querySelector<HTMLElement>('[data-me-tab-panel="two"]')!.hidden).toBe(false)
+        expect(container.querySelector<HTMLElement>('[data-me-tab-panel="one"]')!.hidden).toBe(true)
+
+        await flushReact()
+        expect(onValueChange).toHaveBeenCalledWith('two')
+    })
+})
